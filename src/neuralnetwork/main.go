@@ -166,9 +166,12 @@ func (nn *NeuralNetwork) Backpropagate(inputs []float64, targets []float64, hidd
 	}
 
 	// Update output weights and biases
-	lastHiddenLayerOutput := hiddenOutputs[len(hiddenOutputs)-1]
+	outputInputs := inputs
+	if len(hiddenOutputs) > 0 {
+		outputInputs = hiddenOutputs[len(hiddenOutputs)-1]
+	}
 	for i := range nn.OutputWeights {
-		for j, val := range lastHiddenLayerOutput {
+		for j, val := range outputInputs {
 			nn.OutputWeights[i][j] += learningRate * outputDeltas[i] * val
 		}
 		nn.OutputBiases[i] += learningRate * outputDeltas[i]
